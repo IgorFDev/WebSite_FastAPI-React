@@ -81,25 +81,23 @@ function SeasonsPage() {
             <button className="season-create-button" onClick={() => {setInitialData(null); setIsModalOpen(true)}}>
                 Создать сезон
             </button>
-            {
-                isModalOpen && (
-                    <UniversalModal
-                        title="Создание сезона"
-                        onClose={() => setIsModalOpen(false)}
-                    >
-                        <UniversalForm
-                            fields={fieldsSeason}
-                            onSubmit={handleCreateSeason}
-                        />
-                    </UniversalModal>
-                )
-            }
+            <UniversalModal
+                isOpen={isModalOpen}
+                title="Создание сезона"
+                onClose={() => setIsModalOpen(false)}
+            >
+                <UniversalForm
+                    fields={fieldsSeason}
+                    onSubmit={handleCreateSeason}
+                />
+            </UniversalModal>
             <div className="seasons-list">
                 {seasons.map((seasonsItem: any) => (
                     <div key={seasonsItem.id}>    
                         <Link to={`${seasonsItem.name}`}>
                             <div className="seasons-item">
                                 <h2>{seasonsItem.name}</h2>
+                                <p>Года сезона: {seasonsItem.start_year}/{seasonsItem.end_year}</p>
                                 <p>Создан: {formatDate(seasonsItem.created_at)}</p>
                             </div>
                         </Link>

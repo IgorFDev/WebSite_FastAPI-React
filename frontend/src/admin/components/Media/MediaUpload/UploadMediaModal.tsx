@@ -1,16 +1,20 @@
 import { useState } from "react"
 
 import { createMedia } from "../../../../api/media"
+import { useBodyScrollLock } from "../../../../hooks/useBodyScrollLock"
 
 interface UploadMediaModalProps {
+    isOpen: boolean
     onClose: () => void
     onSuccess: () => void
 }
 
 function UploadMediaModal({
+    isOpen,
     onClose,
     onSuccess
 }: UploadMediaModalProps) {
+    useBodyScrollLock(isOpen);
 
     const [name, setName] = useState("")
     const [file, setFile] = useState<File | null>(null)
@@ -43,6 +47,8 @@ function UploadMediaModal({
         }
 
     }
+
+    if (!isOpen) return null;
 
     return (
 

@@ -5,6 +5,7 @@ from api.root_router import make_root_router
 from contextlib import asynccontextmanager, AbstractAsyncContextManager
 from collections.abc import AsyncIterator, Callable
 from setup import logger, setup_logging
+import os
 
 from services.admin_service import create_superadmin_if_not_exists
 
@@ -16,32 +17,36 @@ def make_lifespan() -> Callable[[FastAPI], AbstractAsyncContextManager[None]]:
         logger.info("Superadmin check completed")
         yield
         logger.info("Application stopped")
-    
+
     return lifespan
 
 def make_app() -> FastAPI:
-    
+
     setup_logging(level="INFO")
-    
+
+    debug_mode = os.getenv("DEBUG", "false").lower() == "true"
+
     app = FastAPI(
-        debug=True,
+        debug=debug_mode,
         title="Samurais API",
         description="API for Samurais website",
         version="1.0.0",
         lifespan=make_lifespan(),
     )
-    
+
+    # CORS origins
+    allowed_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+    allowed_origins = [origin.strip() for origin in allowed_origins]
+
     # Add CORS middleware
     app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-    
+
     app.mount("/media", StaticFiles(directory="media"), name="media")
     app.include_router(make_root_router())
 

@@ -41,15 +41,14 @@ function MediaLibraryPage() {
 
             <MediaGrid media={media} />
             
-            {isModalOpen && (
-                <UploadMediaModal
-                    onClose={() => setIsModalOpen(false)}
-                    onSuccess={() => {
-                        setIsModalOpen(false)
-                        loadMedia()
-                    }}
-                />
-            )}
+            <UploadMediaModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                onSuccess={() => {
+                    setIsModalOpen(false)
+                    loadMedia()
+                }}
+            />
 
         </div>
     )

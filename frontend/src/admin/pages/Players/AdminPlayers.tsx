@@ -10,8 +10,8 @@ import UniversalForm from "../../components/Forms/UniversalForm/UniversalForm"
 
 function AdminPlayers() {
     const [isModalOpen, setIsModalOpen] = useState(false)
-    const [players, setPlayers] = useState([])
-    const [clubTeams, setClubTeams] = useState([])
+    const [players, setPlayers] = useState<any[]>([])
+    const [clubTeams, setClubTeams] = useState<any[]>([])
     
     async function loadClubTeams() {  
         try {
@@ -73,19 +73,16 @@ function AdminPlayers() {
             <button className="season-create-button" onClick={() => setIsModalOpen(true)}>
                 Добавить игрока
             </button>
-            {
-                isModalOpen && (
-                    <UniversalModal
-                        title="Создание игрока"
-                        onClose={() => setIsModalOpen(false)}
-                    >
-                        <UniversalForm
-                            fields={playerFields}
-                            onSubmit={handleCreatePlayers}
-                        />
-                    </UniversalModal>
-                )
-            }
+            <UniversalModal
+                isOpen={isModalOpen}
+                title="Создание игрока"
+                onClose={() => setIsModalOpen(false)}
+            >
+                <UniversalForm
+                    fields={playerFields}
+                    onSubmit={handleCreatePlayers}
+                />
+            </UniversalModal>
 
             {players.map((player: any) => (
                

@@ -4,7 +4,15 @@ from pydantic import Field
 
 class Settings(BaseSettings):
     DATABASE_URL: str
-    
+
+    # Email settings
+    SMTP_HOST: str = "smtp.gmail.com"
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM: str = ""
+    SMTP_TO: str = ""  # Куда отправлять заявки
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore"
@@ -32,7 +40,8 @@ class JwtSettings(BaseSettings):
 
     ALGORITHM: str = "HS256"
 
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440  # 24 часа вместо 30 минут
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 30  # 30 дней для refresh токена
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -40,6 +49,22 @@ class JwtSettings(BaseSettings):
     )
 
 jwt_settings = JwtSettings()
+
+
+class EmailSettings(BaseSettings):
+    SMTP_HOST: str = "smtp.gmail.com"
+    SMTP_PORT: int = 587
+    SMTP_USER: str
+    SMTP_PASSWORD: str
+    SMTP_FROM: str
+    SMTP_TO: str  # Куда отправлять заявки
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        extra="ignore"
+    )
+
+email_settings = EmailSettings()
 
 
 class SuperadminSettings(BaseSettings):

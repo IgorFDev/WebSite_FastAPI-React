@@ -11,10 +11,10 @@ import UniversalModal from "../../components/UI/UniversalModal/UniversalModal"
 import UniversalForm from "../../components/Forms/UniversalForm/UniversalForm"
 
 export default function Matches() {
-    const [matches, setMatches] = useState([])
-    const [clubTeams, setClubTeams] = useState([])
-    const [seasons, setSeasons] = useState([])
-    const [tournamentTeams, setTournamentTeams] = useState([])
+    const [matches, setMatches] = useState<any[]>([])
+    const [clubTeams, setClubTeams] = useState<any[]>([])
+    const [seasons, setSeasons] = useState<any[]>([])
+    const [tournamentTeams, setTournamentTeams] = useState<any[]>([])
     const [initialData, setInitialData] = useState<any>(null)
     const [isModalOpen, setIsModalOpen] = useState(false)
     
@@ -104,19 +104,16 @@ export default function Matches() {
                 Добавить матч
             </button>
 
-            {
-                isModalOpen && (
-                    <UniversalModal
-                        title="Создание матча"
-                        onClose={() => setIsModalOpen(false)}
-                    >
-                        <UniversalForm
-                            fields={matchFields}
-                            onSubmit={handleCreateMatch}
-                        />
-                    </UniversalModal>
-                )
-            }
+            <UniversalModal
+                isOpen={isModalOpen}
+                title="Создание матча"
+                onClose={() => setIsModalOpen(false)}
+            >
+                <UniversalForm
+                    fields={matchFields}
+                    onSubmit={handleCreateMatch}
+                />
+            </UniversalModal>
 
             {matches.map((match: any) => (
                 <div key={match.id}>
@@ -134,24 +131,21 @@ export default function Matches() {
                     >
                         ✏️
                     </button>
-                    {
-                        isModalOpen && (
-                                <UniversalModal
-                                    title="Редактирование матча"
-                                    onClose={() => setIsModalOpen(false)}
-                                >
-                                    <UniversalForm
-                                        fields={matchFields}
-                                        initialData={initialData}
-                                        onSubmit={
-                                            initialData
-                                                ? (data) => handleUpdateMatch(initialData.slug, data)
-                                                : handleCreateMatch
-                                        }
-                                    />
-                                </UniversalModal>
-                            )
-                    }
+                    <UniversalModal
+                        isOpen={isModalOpen}
+                        title="Редактирование матча"
+                        onClose={() => setIsModalOpen(false)}
+                    >
+                        <UniversalForm
+                            fields={matchFields}
+                            initialData={initialData}
+                            onSubmit={
+                                initialData
+                                    ? (data) => handleUpdateMatch(initialData.slug, data)
+                                    : handleCreateMatch
+                            }
+                        />
+                    </UniversalModal>
                     <button
                         onClick={() => {
                             handleDeleteMatch(match.slug);
