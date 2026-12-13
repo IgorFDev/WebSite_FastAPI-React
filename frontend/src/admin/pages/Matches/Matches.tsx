@@ -11,10 +11,10 @@ import UniversalModal from "../../components/UI/UniversalModal/UniversalModal"
 import UniversalForm from "../../components/Forms/UniversalForm/UniversalForm"
 
 export default function Matches() {
-    const [matches, setMatches] = useState([])
-    const [clubTeams, setClubTeams] = useState([])
-    const [seasons, setSeasons] = useState([])
-    const [tournamentTeams, setTournamentTeams] = useState([])
+    const [matches, setMatches] = useState<any[]>([])
+    const [clubTeams, setClubTeams] = useState<any[]>([])
+    const [seasons, setSeasons] = useState<any[]>([])
+    const [tournamentTeams, setTournamentTeams] = useState<any[]>([])
     const [initialData, setInitialData] = useState<any>(null)
     const [isModalOpen, setIsModalOpen] = useState(false)
     

@@ -15,8 +15,8 @@ function NewsPage() {
     const [isModalOpen, setIsModalOpen] = useState(false)
     const [isEditModalOpen, setIsEditModalOpen] = useState(false)
     const [editingNews, setEditingNews] = useState<any>(null)
-    const [categories, setCategories] = useState([])
-    const [news, setNews] = useState([])
+    const [categories, setCategories] = useState<any[]>([])
+    const [news, setNews] = useState<any[]>([])
     const [initialData, setInitialData] = useState<any>(null)
 
     async function loadNews() {

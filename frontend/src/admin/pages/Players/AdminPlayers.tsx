@@ -10,8 +10,8 @@ import UniversalForm from "../../components/Forms/UniversalForm/UniversalForm"
 
 function AdminPlayers() {
     const [isModalOpen, setIsModalOpen] = useState(false)
-    const [players, setPlayers] = useState([])
-    const [clubTeams, setClubTeams] = useState([])
+    const [players, setPlayers] = useState<any[]>([])
+    const [clubTeams, setClubTeams] = useState<any[]>([])
     
     async function loadClubTeams() {  
         try {

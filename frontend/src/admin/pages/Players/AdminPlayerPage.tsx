@@ -70,7 +70,7 @@ function AdminPlayerPage() {
       try {
         setLoading(true);
         const [playerData, media] = await Promise.all([
-          getPlayer(slug),
+          getPlayer(slug as string),
           getMedia(),
         ]);
         setPlayer(playerData);

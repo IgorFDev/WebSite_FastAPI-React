@@ -25,6 +25,7 @@ git push
 
 #### А. Установка базового софта
 y@uQDR2-vcpyd2
+y@uQDR2-vcpyd2
 ```bash
 # Обновление системы
 apt update && apt upgrade -y
