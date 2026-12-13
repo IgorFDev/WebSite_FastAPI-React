@@ -22,8 +22,10 @@ apt update && apt upgrade -y
 curl -fsSL https://get.docker.com -o get-docker.sh
 sh get-docker.sh
 
-# Установите Docker Compose
-apt install docker-compose -y
+# Docker Compose встроен в Docker (используйте docker compose без дефиса)
+# Если нужен отдельный docker-compose:
+# apt remove docker-compose-plugin -y
+# apt install docker-compose -y
 
 # Добавьте пользователя в группу docker (опционально)
 usermod -aG docker $USER
@@ -61,23 +63,23 @@ nano .env
 
 ```bash
 # Запустите контейнеры
-docker-compose up -d postgres redis
+docker compose up -d postgres redis
 
 # Выполните миграции
-docker-compose run --rm backend alembic upgrade head
+docker compose run --rm backend alembic upgrade head
 
 # Создайте superadmin (автоматически при первом запуске)
-docker-compose up -d backend
+docker compose up -d backend
 ```
 
 #### Шаг 5: Сборка и запуск
 
 ```bash
 # Соберите и запустите все сервисы
-docker-compose up -d --build
+docker compose up -d --build
 
 # Проверьте статус
-docker-compose ps
+docker compose ps
 ```
 
 #### Шаг 6: Настройка Nginx (опционально)
@@ -150,13 +152,13 @@ nano nginx.conf
 
 ```bash
 # В корне проекта
-docker-compose up -d
+docker compose up -d
 
 # Просмотр логов
-docker-compose logs -f
+docker compose logs -f
 
 # Остановка
-docker-compose down
+docker compose down
 ```
 
 ### Ручной запуск (без Docker)
@@ -209,30 +211,30 @@ npm run dev
 
 ```bash
 # Просмотр логов
-docker-compose logs -f backend
-docker-compose logs -f frontend
+docker compose logs -f backend
+docker compose logs -f frontend
 
 # Перезапуск сервиса
-docker-compose restart backend
+docker compose restart backend
 
 # Вход в контейнер
-docker-compose exec backend bash
+docker compose exec backend bash
 
 # Очистка всех контейнеров и volume
-docker-compose down -v
+docker compose down -v
 ```
 
 ### Backend миграции
 
 ```bash
 # Создать новую миграцию
-docker-compose run --rm backend alembic revision --autogenerate -m "description"
+docker compose run --rm backend alembic revision --autogenerate -m "description"
 
 # Применить миграции
-docker-compose run --rm backend alembic upgrade head
+docker compose run --rm backend alembic upgrade head
 
 # Откатить последнюю миграцию
-docker-compose run --rm backend alembic downgrade -1
+docker compose run --rm backend alembic downgrade -1
 ```
 
 ---
@@ -243,27 +245,27 @@ docker-compose run --rm backend alembic downgrade -1
 
 ```bash
 # Проверьте статус контейнера postgres
-docker-compose ps postgres
+docker compose ps postgres
 
 # Посмотрите логи
-docker-compose logs postgres
+docker compose logs postgres
 ```
 
 ### Frontend не может подключиться к backend
 
 Убедитесь, что:
 - `VITE_API_URL` в frontend/.env указывает на правильный URL
-- Backend контейнер запущен: `docker-compose ps backend`
+- Backend контейнер запущен: `docker compose ps backend`
 - CORS настроен правильно в backend/app/main.py
 
 ### Миграции не применяются
 
 ```bash
 # Проверьте текущую версию миграции
-docker-compose run --rm backend alembic current
+docker compose run --rm backend alembic current
 
 # Посмотрите историю миграций
-docker-compose run --rm backend alembic history
+docker compose run --rm backend alembic history
 ```
 
 ---
@@ -286,13 +288,13 @@ docker-compose run --rm backend alembic history
 
 ```bash
 # Все логи
-docker-compose logs -f
+docker compose logs -f
 
 # Только backend
-docker-compose logs -f backend
+docker compose logs -f backend
 
 # Только nginx
-docker-compose logs -f nginx
+docker compose logs -f nginx
 ```
 
 ### Проверка здоровья

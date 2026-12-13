@@ -24,16 +24,16 @@ git push
 ### 2. На сервере (после покупки VPS и домена)
 
 #### А. Установка базового софта
-
+y@uQDR2-vcpyd2
 ```bash
 # Обновление системы
 apt update && apt upgrade -y
 
-# Установка git, docker, docker-compose
+# Установка git, docker
 apt install git -y
 curl -fsSL https://get.docker.com -o get-docker.sh
 sh get-docker.sh
-apt install docker-compose -y
+# Docker Compose встроен в Docker (используйте docker compose без дефиса)
 
 # Установка ufw (firewall)
 apt install ufw -y
@@ -120,24 +120,24 @@ certbot renew --dry-run
 
 ```bash
 # Сборка и запуск
-docker-compose up -d --build
+docker compose up -d --build
 
 # Проверка статуса
-docker-compose ps
+docker compose ps
 
 # Просмотр логов
-docker-compose logs -f backend
-docker-compose logs -f frontend
+docker compose logs -f backend
+docker compose logs -f frontend
 ```
 
 #### З. Применение миграций базы данных
 
 ```bash
 # Применить миграции
-docker-compose exec backend alembic upgrade head
+docker compose exec backend alembic upgrade head
 
 # Проверить текущую версию
-docker-compose exec backend alembic current
+docker compose exec backend alembic current
 ```
 
 #### И. Проверка работы
@@ -161,34 +161,34 @@ curl http://localhost
 
 ```bash
 # Посмотреть логи
-docker-compose logs
+docker compose logs
 
 # Перезапустить
-docker-compose restart
+docker compose restart
 
 # Полная пересборка
-docker-compose down
-docker-compose up -d --build
+docker compose down
+docker compose up -d --build
 ```
 
 ### База данных не доступна
 
 ```bash
 # Проверить статус postgres
-docker-compose ps postgres
+docker compose ps postgres
 
 # Подключиться к БД
-docker-compose exec postgres psql -U samurais_user -d samurais_db
+docker compose exec postgres psql -U samurais_user -d samurais_db
 ```
 
 ### SSL сертификат не работает
 
 ```bash
 # Проверить nginx конфигурацию
-docker-compose exec nginx nginx -t
+docker compose exec nginx nginx -t
 
 # Перезапустить nginx
-docker-compose restart nginx
+docker compose restart nginx
 ```
 
 ### Порт занят
@@ -216,7 +216,7 @@ nano ~/backup.sh
 ```bash
 #!/bin/bash
 # Бэкап базы данных
-docker-compose exec -T postgres pg_dump -U samurais_user samurais_db > backup_$(date +%Y%m%d).sql
+docker compose exec -T postgres pg_dump -U samurais_user samurais_db > backup_$(date +%Y%m%d).sql
 
 # Бэкап media файлов
 tar -czf media_backup_$(date +%Y%m%d).tar.gz backend/media/
@@ -240,10 +240,10 @@ crontab -e
 
 ```bash
 # Логи в реальном времени
-docker-compose logs -f
+docker compose logs -f
 
 # Статус контейнеров
-docker-compose ps
+docker compose ps
 
 # Использование ресурсов
 docker stats

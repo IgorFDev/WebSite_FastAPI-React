@@ -30,12 +30,13 @@ else
     echo "✅ Docker уже установлен"
 fi
 
-# Установка Docker Compose
-if ! command -v docker-compose &> /dev/null; then
-    echo "🐳 Установка Docker Compose..."
+# Проверка docker compose (встроенный в Docker)
+if ! docker compose version &> /dev/null; then
+    echo "⚠️  Docker compose не найден, устанавливаем отдельно..."
+    apt remove docker-compose-plugin -y
     apt install -y docker-compose
 else
-    echo "✅ Docker Compose уже установлен"
+    echo "✅ Docker compose уже установлен"
 fi
 
 # Настройка Firewall
@@ -69,20 +70,20 @@ fi
 
 # Сборка и запуск
 echo "🔨 Сборка и запуск контейнеров..."
-docker-compose up -d --build
+docker compose up -d --build
 
 # Применение миграций
 echo "🗄️  Применение миграций базы данных..."
-docker-compose exec -T backend alembic upgrade head
+docker compose exec -T backend alembic upgrade head
 
 echo ""
 echo "✅ Деплой завершён!"
 echo ""
 echo "📊 Проверьте статус:"
-echo "   docker-compose ps"
+echo "   docker compose ps"
 echo ""
 echo "📋 Просмотр логов:"
-echo "   docker-compose logs -f"
+echo "   docker compose logs -f"
 echo ""
 echo "🌐 Проверьте работу:"
 echo "   http://$(curl -s ifconfig.me)"
