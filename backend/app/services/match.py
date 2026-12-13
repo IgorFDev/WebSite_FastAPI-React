@@ -126,7 +126,7 @@ async def update_match(db: SessionDep, match_slug: str, match_data: MatchUpdate)
         slug_verify = await db.execute(
             select(Match).where(
                 Match.slug == new_slug,
-                Match.id != match_id
+                Match.id != match.id
             )
         )
 
@@ -135,7 +135,7 @@ async def update_match(db: SessionDep, match_slug: str, match_data: MatchUpdate)
         if slug_verify:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Клуб с таким названием уже существует"
+                detail="Матч с таким временем уже существует"
             )
 
         match.slug = new_slug

@@ -31,6 +31,7 @@ from .public_router.categories import router as public_categories_router
 from .public_router.news import router as public_news_router
 from .public_router.player_achievements import router as pa
 from .admin_router.player_achievements import router as admin_pa
+from .public_router.application import router as application_router
 
 def make_root_router() -> APIRouter:
     router = APIRouter()
@@ -73,5 +74,6 @@ def make_root_router() -> APIRouter:
     router.include_router(public_news_router, tags=["news"])
     router.include_router(pa, tags=["player_achievements"])
     router.include_router(admin_pa, tags=["player_achievements"])
+    router.include_router(application_router, tags=["application"])
 
     return router

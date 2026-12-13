@@ -152,10 +152,19 @@
 }
 
 .player-info__block-value {
-    font-size: 26px;
+    font-size: 29px;
     font-weight: 600;
     line-height: 1;
     letter-spacing: 0.9px;
     margin-bottom: auto;
 }
 
+.player-info__block-birth-date
+.player-info__block-value {
+    font-size: 20px;
+}
+
+.player-info__block-sport-rank
+.player-info__block-value {
+    font-size: 20px;
+}

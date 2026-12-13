@@ -11,5 +11,6 @@ from .models import (
     Match, 
     MatchSet,
     Standings, 
-    News
+    News,
+    RefreshToken
 )

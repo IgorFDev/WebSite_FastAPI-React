@@ -73,19 +73,16 @@ function AdminPlayers() {
             <button className="season-create-button" onClick={() => setIsModalOpen(true)}>
                 Добавить игрока
             </button>
-            {
-                isModalOpen && (
-                    <UniversalModal
-                        title="Создание игрока"
-                        onClose={() => setIsModalOpen(false)}
-                    >
-                        <UniversalForm
-                            fields={playerFields}
-                            onSubmit={handleCreatePlayers}
-                        />
-                    </UniversalModal>
-                )
-            }
+            <UniversalModal
+                isOpen={isModalOpen}
+                title="Создание игрока"
+                onClose={() => setIsModalOpen(false)}
+            >
+                <UniversalForm
+                    fields={playerFields}
+                    onSubmit={handleCreatePlayers}
+                />
+            </UniversalModal>
 
             {players.map((player: any) => (
                

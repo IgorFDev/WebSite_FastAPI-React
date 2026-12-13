@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, UTC
 from jose import JWTError, jwt
 from passlib.context import CryptContext
+import secrets
 from .config import jwt_settings
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -25,6 +26,11 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None) -> s
     to_encode.update({"exp": expire})
     encoded_jwt = jwt.encode(to_encode, jwt_settings.JWT_SECRET, algorithm=jwt_settings.ALGORITHM)
     return encoded_jwt
+
+
+def create_refresh_token() -> str:
+    """Создание refresh токена"""
+    return secrets.token_urlsafe(32)
 
 
 def decode_token(token: str) -> dict | None:

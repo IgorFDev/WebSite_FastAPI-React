@@ -1,5 +1,7 @@
 import "./PlayerQuestionnaire.css"
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000"
+
 export interface Player {
     id: number;
     last_name: string;
@@ -20,14 +22,14 @@ export const PLAYER_POSITIONS: Record<string, string> = {
 }
 
 export default function PlayerQuestionnaire({player}: any) {
-    
+
     const lastName = player.last_name || '';
     const firstName = player.first_name || '';
     const position = player.position || 'Игрок';
     const shirtNumber = player.number ?? 0;
     const avatarUrl = player.avatar?.url
-    const matchesPlayed = player.statistics.matches_played ?? 0;
-    const totalPoints = player.statistics.total_points ?? 0;
+    const matchesPlayed = player.statistics?.matches_played ?? 0;
+    const totalPoints = player.statistics?.total_points ?? 0;
 
 
     return (

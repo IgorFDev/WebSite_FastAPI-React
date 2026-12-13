@@ -92,19 +92,16 @@ function ClubTeams() {
             <button className="club-team-create-button" onClick={() =>{setInitialData(null); setIsModalOpen(true)}}>
                 Создать команду
             </button>
-            {
-                isModalOpen && (
-                    <UniversalModal
-                        title="Создание команды"
-                        onClose={() => setIsModalOpen(false)}
-                    >
-                        <UniversalForm
-                            fields={fieldsClubTeam}
-                            onSubmit={handleCreateClubTeam}
-                        />
-                    </UniversalModal>
-                )
-            }
+            <UniversalModal
+                isOpen={isModalOpen}
+                title="Создание команды"
+                onClose={() => setIsModalOpen(false)}
+            >
+                <UniversalForm
+                    fields={fieldsClubTeam}
+                    onSubmit={handleCreateClubTeam}
+                />
+            </UniversalModal>
 
             <div className="club-teams-list">
                 {clubTeams.map((clubTeamsItem: any) => (
@@ -125,24 +122,21 @@ function ClubTeams() {
                         >
                             ✏️
                         </button>
-                        {
-                            isModalOpen && (
-                                <UniversalModal
-                                    title="Редактирование команды"
-                                    onClose={() => setIsModalOpen(false)}
-                                >
-                                    <UniversalForm
-                                        fields={fieldsClubTeam}
-                                        initialData={initialData}
-                                        onSubmit={
-                                            initialData
-                                                ? (data) => handleUpdateClubTeam(data, initialData.id)
-                                                : handleCreateClubTeam
-                                        }
-                                    />
-                                </UniversalModal>
-                            )
-                        }
+                        <UniversalModal
+                            isOpen={isModalOpen}
+                            title="Редактирование команды"
+                            onClose={() => setIsModalOpen(false)}
+                        >
+                            <UniversalForm
+                                fields={fieldsClubTeam}
+                                initialData={initialData}
+                                onSubmit={
+                                    initialData
+                                        ? (data) => handleUpdateClubTeam(data, initialData.id)
+                                        : handleCreateClubTeam
+                                }
+                            />
+                        </UniversalModal>
                         <button className="club-team-create-button" 
                             onClick={() => handleDeleteClubTeam(clubTeamsItem.id)}
                             title="Удалить команду"

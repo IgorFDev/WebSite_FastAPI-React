@@ -24,7 +24,9 @@ async def create_club_team(db: SessionDep, club_team: ClubTeamCreate) -> ClubTea
         slug=slug,
         league_name=club_team.league_name,
         group_name=club_team.group_name,
-        results_url=club_team.results_url
+        results_url=club_team.results_url,
+        emblem_media_id=club_team.emblem_media_id,
+        preview_media_id=club_team.preview_media_id
     )
     
     db.add(club_team)

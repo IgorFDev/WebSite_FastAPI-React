@@ -127,19 +127,16 @@ function NewsPage() {
             <button className="season-create-button" onClick={() => {setInitialData(null); setIsModalOpen(true)}}>
                 Добавить новость
             </button>
-            {
-                isModalOpen && (
-                    <UniversalModal
-                        title="Создание новости"
-                        onClose={() => setIsModalOpen(false)}
-                    >
-                        <UniversalForm
-                            fields={newsUpdateFieldsArray}
-                            onSubmit={handleCreateNews}
-                        />
-                    </UniversalModal>
-                )
-            }
+            <UniversalModal
+                isOpen={isModalOpen}
+                title="Создание новости"
+                onClose={() => setIsModalOpen(false)}
+            >
+                <UniversalForm
+                    fields={newsUpdateFieldsArray}
+                    onSubmit={handleCreateNews}
+                />
+            </UniversalModal>
             
             <div className="news-list">
                 {news.map((newsItem: any) => (
@@ -160,20 +157,17 @@ function NewsPage() {
                         <button className="news-edit-button" onClick={() => openEditModal(newsItem)}>
                             ✏️
                         </button>
-                        {
-                            isEditModalOpen && editingNews && (
-                                <UniversalModal
-                                    title="Обновление новости"
-                                    onClose={closeEditModal}
-                                >
-                                    <UniversalForm
-                                        fields={newsUpdateFieldsArray}
-                                        initialData={editingNews}
-                                        onSubmit={(data) => handleUpdateNews(editingNews.id, data)}
-                                    />
-                                </UniversalModal>
-                            )
-                        }
+                        <UniversalModal
+                            isOpen={isEditModalOpen}
+                            title="Обновление новости"
+                            onClose={closeEditModal}
+                        >
+                            <UniversalForm
+                                fields={newsUpdateFieldsArray}
+                                initialData={editingNews}
+                                onSubmit={(data) => handleUpdateNews(editingNews.id, data)}
+                            />
+                        </UniversalModal>
                         
                         <button
                             onClick={() => handleDeleteNews(newsItem.id)}

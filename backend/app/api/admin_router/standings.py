@@ -1,12 +1,12 @@
 from fastapi import APIRouter
 from db.session import SessionDep
-from schemas.standings import StandingsCreate, StandingsUpdate
-from services.standings import create_standings, update_standings, delete_standings
+from schemas.standings import StandingsCreate, StandingsUpdate, StandingsResponse
+from services.standings import create_standings, update_standings, delete_standings, get_standings_by_id
 from core.permissions import AdminDep
 
 router = APIRouter(prefix="/api/v1/standings")
 
-@router.post("/", response_model=StandingsCreate)
+@router.post("/", response_model=StandingsResponse)
 async def create_standing_endpoint(
     db: SessionDep,
     admin: AdminDep,
@@ -18,7 +18,18 @@ async def create_standing_endpoint(
     """
     return await create_standings(db, standing)
 
-@router.patch("/", response_model=StandingsUpdate)
+@router.get("/{standing_id}", response_model=StandingsResponse)
+async def get_standing_endpoint(
+    db: SessionDep,
+    admin: AdminDep,
+    standing_id: int
+):
+    """
+    Получение турнирной таблицы по ID
+    """
+    return await get_standings_by_id(db, standing_id)
+
+@router.patch("/{standing_id}", response_model=StandingsResponse)
 async def update_standing_endpoint(
     db: SessionDep,
     admin: AdminDep,

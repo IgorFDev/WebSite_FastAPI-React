@@ -343,7 +343,7 @@ function Home() {
         </div>
       </div>
       
-      <div className="home-container">
+      {/* <div className="home-container">
         <div className="home-wrapper"> 
           <h2>Таблица</h2>
           <div className="club-teams">
@@ -355,7 +355,7 @@ function Home() {
             </button>
           </div>
         </div>
-      </div>
+      </div> */}
     </main>
   );
 }

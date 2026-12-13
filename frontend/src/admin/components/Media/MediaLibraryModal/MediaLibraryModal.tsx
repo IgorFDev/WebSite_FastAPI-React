@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { getMedia, createMedia, deleteMedia } from "../../../../api/media";
 import type { MediaAsset } from "../../../../api/media";
+import { useBodyScrollLock } from "../../../../hooks/useBodyScrollLock";
 import "./MediaLibraryModal.css";
 
 interface MediaLibraryModalProps {
@@ -26,6 +27,8 @@ function getDisplayName(storageKey: string): string {
 
 
 export function MediaLibraryModal({ isOpen, onClose, onSelect, title = "Выберите изображение", currentSelectedId = null}: MediaLibraryModalProps) {
+  useBodyScrollLock(isOpen);
+
   const [activeTab, setActiveTab] = useState<TabType>("library");
   const [mediaList, setMediaList] = useState<MediaAsset[]>([]);
   const [loading, setLoading] = useState(false);

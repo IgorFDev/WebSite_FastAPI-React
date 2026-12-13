@@ -43,7 +43,20 @@ export const fieldsClubTeam = [
             { value: "https://v-open.spb.ru/rezult-lajt-liga-sever.html", label: "Лайт" }
         ],
         required: true
+    },
+    {
+        name: "preview_media_id",
+        label: "Общекомандное фото",
+        type: "media",
+        required: true
+    },
+    {
+        name: "emblem_media_id",
+        label: "Эмблема",
+        type: "media",
+        required: true
     }
+
 ]
 
 
