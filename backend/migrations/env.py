@@ -5,6 +5,7 @@ from sqlalchemy import pool
 
 from alembic import context
 from app.db.base import Base
+import app.models.models  # noqa: F401
 import app.models
 
 config = context.config
