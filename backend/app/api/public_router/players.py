@@ -1,7 +1,7 @@
 from fastapi import APIRouter
-from db.session import SessionDep
-from schemas.players import PlayerResponse, PlayersResponse
-from services.players import get_players, get_player_by_slug
+from app.db.session import SessionDep
+from app.schemas.players import PlayerResponse, PlayersResponse
+from app.services.players import get_players, get_player_by_slug
 from datetime import date
 
 router = APIRouter(prefix="/api/v1/players")

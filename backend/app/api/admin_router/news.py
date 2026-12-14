@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends
-from db.session import SessionDep
-from schemas.news import NewsCreate, NewsResponse, NewsUpdate, NewsSingleResponse, AddCategoriesFromNews
-from core.permissions import AdminDep
-from services.news import create_news, get_news, get_news_by_slug, update_news, delete_news, publish_news, get_all_news, get_most_viewed_news, add_categories_from_news
+from app.db.session import SessionDep
+from app.schemas.news import NewsCreate, NewsResponse, NewsUpdate, NewsSingleResponse, AddCategoriesFromNews
+from app.core.permissions import AdminDep
+from app.services.news import create_news, get_news, get_news_by_slug, update_news, delete_news, publish_news, get_all_news, get_most_viewed_news, add_categories_from_news
 
 router = APIRouter(prefix="/api/v1/news")
 

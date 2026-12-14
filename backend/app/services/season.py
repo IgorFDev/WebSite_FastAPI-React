@@ -1,8 +1,8 @@
 import datetime
-from schemas.season import SeasonCreate, SeasonResponse, SeasonUpdate
-from models.models import Season
+from app.schemas.season import SeasonCreate, SeasonResponse, SeasonUpdate
+from app.models.models import Season
 from sqlalchemy import select
-from db.session import SessionDep
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 
 async def create_season(db: SessionDep, season: SeasonCreate) -> SeasonResponse:

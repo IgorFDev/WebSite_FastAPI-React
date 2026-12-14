@@ -1,7 +1,7 @@
-from schemas.player_gallery import PlayerGalleryCreate, PlayerGalleryUpdate, PlayerGalleryResponse
-from models.models import PlayerGallery, MediaAsset
+from app.schemas.player_gallery import PlayerGalleryCreate, PlayerGalleryUpdate, PlayerGalleryResponse
+from app.models.models import PlayerGallery, MediaAsset
 from sqlalchemy import select
-from db.session import SessionDep
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 
 async def add_player_photo(db: SessionDep, player_gallery: PlayerGalleryCreate) -> PlayerGallery:

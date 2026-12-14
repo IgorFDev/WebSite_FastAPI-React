@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
-from schemas.admin import AdminResponse
-from core.dependencies import get_current_admin
-from models import Admin
+from app.schemas.admin import AdminResponse
+from app.core.dependencies import get_current_admin
+from app.models import Admin
 
 router = APIRouter(prefix="/api/v1/admins")
 

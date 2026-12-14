@@ -1,8 +1,8 @@
 from fastapi import APIRouter
-from db.session import SessionDep
-from schemas.tournament_team import TournamentTeamCreate, TournamentTeamUpdate
-from services.tournament_team import create_tournament_team, update_tournament_team, delete_tournament_team
-from core.permissions import AdminDep
+from app.db.session import SessionDep
+from app.schemas.tournament_team import TournamentTeamCreate, TournamentTeamUpdate
+from app.services.tournament_team import create_tournament_team, update_tournament_team, delete_tournament_team
+from app.core.permissions import AdminDep
 
 router = APIRouter(prefix="/api/v1/tournament-team")
 

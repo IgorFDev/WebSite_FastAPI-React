@@ -1,8 +1,8 @@
 from fastapi import APIRouter
-from db.session import SessionDep
-from schemas.standings import StandingsCreate, StandingsUpdate, StandingsResponse
-from services.standings import create_standings, update_standings, delete_standings, get_standings_by_id
-from core.permissions import AdminDep
+from app.db.session import SessionDep
+from app.schemas.standings import StandingsCreate, StandingsUpdate, StandingsResponse
+from app.services.standings import create_standings, update_standings, delete_standings, get_standings_by_id
+from app.core.permissions import AdminDep
 
 router = APIRouter(prefix="/api/v1/standings")
 

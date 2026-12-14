@@ -1,9 +1,9 @@
 from fastapi import HTTPException
 from starlette import status
-from models.models import AdminRole
+from app.models.models import AdminRole
 from typing import Annotated
 from fastapi import Depends
-from models import Admin
+from app.models import Admin
 from .dependencies import get_current_admin
 
 def require_role(*allowed_roles: AdminRole):

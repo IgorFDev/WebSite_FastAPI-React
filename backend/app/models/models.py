@@ -1,7 +1,7 @@
 import enum
 from sqlalchemy import Table, Column, String, Boolean, DateTime, Text, Enum, Integer, ForeignKey, Date, UniqueConstraint
 from sqlalchemy.sql import func
-from db.base import Base
+from app.db.base import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from datetime import datetime, date
 

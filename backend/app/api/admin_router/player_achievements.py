@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends
-from db.session import SessionDep
-from schemas.player_achievements import PlayerAchievementsCreate, PlayerAchievementsUpdate
-from services.player_achievements import create_player_achievements, update_player_achievements, delete_achievements_from_player
-from core.permissions import AdminDep
+from app.db.session import SessionDep
+from app.schemas.player_achievements import PlayerAchievementsCreate, PlayerAchievementsUpdate
+from app.services.player_achievements import create_player_achievements, update_player_achievements, delete_achievements_from_player
+from app.core.permissions import AdminDep
 
 router = APIRouter(prefix="/api/v1/player-achievements")
 

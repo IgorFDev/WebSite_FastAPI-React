@@ -1,8 +1,8 @@
 from fastapi import APIRouter
-from db.session import SessionDep
-from core.permissions import AdminDep
-from schemas.categories import CategoriesCreate, CategoriesResponse, CategoriesUpdate
-from services.categories import create_categories, update_categories, delete_categories
+from app.db.session import SessionDep
+from app.core.permissions import AdminDep
+from app.schemas.categories import CategoriesCreate, CategoriesResponse, CategoriesUpdate
+from app.services.categories import create_categories, update_categories, delete_categories
 
 router = APIRouter(prefix="/api/v1/categories")
 

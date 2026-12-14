@@ -1,4 +1,4 @@
-from services.redis_service import redis_service
+from app.services.redis_service import redis_service
 from typing import Optional
 import time
 
