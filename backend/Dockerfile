@@ -12,9 +12,9 @@ RUN apt-get update && apt-get install -y \
 COPY pyproject.toml ./
 
 # Устанавливаем poetry
-RUN pip install poetry && \
+RUN pip install "poetry==2.1.3" && \
     poetry config virtualenvs.create false && \
-    poetry install --no-interaction --no-ansi
+    poetry install --no-interaction --no-ansi --no-root
 
 # Копируем код приложения
 COPY . .
