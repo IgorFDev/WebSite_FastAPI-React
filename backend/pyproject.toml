@@ -3,7 +3,7 @@ name = "samurais-backend"
 version = "0.1.0"
 description = "Backend for Samurais volleyball club website"
 authors = [
-    {name = "IgorFDev",email = "if7187069@gmale.com"}
+    {name = "IgorFDev",email = "if7187069@gmail.com"}
 ]
 requires-python = "^3.12"
 dependencies = [
@@ -29,6 +29,9 @@ dependencies = [
 
 [tool.poetry]
 package-mode = false
+
+[tool.alembic]
+script_location = "app.migrations"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
