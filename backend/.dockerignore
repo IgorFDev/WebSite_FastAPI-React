@@ -9,7 +9,6 @@ __pycache__
 venv/
 ENV/
 env/
-migrations/
 *.db
 *.sqlite3
 media/

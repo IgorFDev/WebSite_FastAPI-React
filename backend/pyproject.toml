@@ -31,7 +31,7 @@ dependencies = [
 package-mode = false
 
 [tool.alembic]
-script_location = "app.migrations"
+script_location = "migrations"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
