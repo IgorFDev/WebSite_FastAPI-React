@@ -1,7 +1,7 @@
 from fastapi import APIRouter
-from db.session import SessionDep
-from schemas.player_gallery import PlayerGalleryResponse
-from services.players_gallery import get_players_galleries, get_player_gallery_by_player_id
+from app.db.session import SessionDep
+from app.schemas.player_gallery import PlayerGalleryResponse
+from app.services.players_gallery import get_players_galleries, get_player_gallery_by_player_id
 
 router = APIRouter(prefix="/api/v1/player-gallery")
 

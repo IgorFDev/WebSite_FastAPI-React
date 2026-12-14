@@ -1,9 +1,9 @@
-from core.config import superadmin_settings
-from db.session import AsyncSessionLocal
-from models.models import Admin
-from core.security import get_password_hash
+from app.core.config import superadmin_settings
+from app.db.session import AsyncSessionLocal
+from app.models.models import Admin
+from app.core.security import get_password_hash
 from sqlalchemy import select
-from setup import logger
+from app.setup import logger
 
 async def create_superadmin_if_not_exists():
     async with AsyncSessionLocal() as db:

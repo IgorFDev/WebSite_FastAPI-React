@@ -1,7 +1,7 @@
 from fastapi import APIRouter
-from db.session import SessionDep
-from schemas.tournament_team import TournamentTeamResponse
-from services.tournament_team import get_tournament_team_by_id, get_tournament_teams
+from app.db.session import SessionDep
+from app.schemas.tournament_team import TournamentTeamResponse
+from app.services.tournament_team import get_tournament_team_by_id, get_tournament_teams
 
 router = APIRouter(prefix="/api/v1/tournament-team")
 

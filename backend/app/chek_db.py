@@ -1,6 +1,6 @@
 import asyncio
 from sqlalchemy import text
-from db.session import engine
+from app.db.session import engine
 
 async def check_db():
     async with engine.connect() as connection:

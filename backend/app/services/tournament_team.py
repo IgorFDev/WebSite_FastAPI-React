@@ -1,7 +1,7 @@
-from schemas.tournament_team import TournamentTeamCreate, TournamentTeamUpdate, TournamentTeamResponse
-from models.models import TournamentTeam
+from app.schemas.tournament_team import TournamentTeamCreate, TournamentTeamUpdate, TournamentTeamResponse
+from app.models.models import TournamentTeam
 from sqlalchemy import select
-from db.session import SessionDep
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 
 async def create_tournament_team(db: SessionDep, tournament_team: TournamentTeamCreate) -> TournamentTeam:

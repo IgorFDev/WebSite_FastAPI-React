@@ -1,6 +1,6 @@
 import logging
 
-from core.logging_ import DATEFMT, FMT, LoggingLevel
+from app.core.logging_ import DATEFMT, FMT, LoggingLevel
 
 logger = logging.getLogger(__name__)
 

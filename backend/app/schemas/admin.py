@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr
 from datetime import datetime
-from models.models import AdminRole
+from app.models.models import AdminRole
 
 class AdminCreate(BaseModel):
     email: EmailStr

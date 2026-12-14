@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends
-from db.session import SessionDep
-from schemas.player_gallery import PlayerGalleryCreate, PlayerGalleryUpdate
-from services.players_gallery import add_player_photo, delete_player_photo, update_player_photo
-from core.permissions import AdminDep
+from app.db.session import SessionDep
+from app.schemas.player_gallery import PlayerGalleryCreate, PlayerGalleryUpdate
+from app.services.players_gallery import add_player_photo, delete_player_photo, update_player_photo
+from app.core.permissions import AdminDep
 
 router = APIRouter(prefix="/api/v1/player-gallery")
 

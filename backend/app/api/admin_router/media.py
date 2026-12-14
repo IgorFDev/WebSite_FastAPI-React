@@ -1,9 +1,9 @@
 from fastapi import APIRouter, File, UploadFile, HTTPException, Form
 from typing import Annotated
-from db.session import SessionDep
-from schemas.media import MediaResponse, MediaName
-from core.permissions import AdminDep
-from models.models import MediaAsset
+from app.db.session import SessionDep
+from app.schemas.media import MediaResponse, MediaName
+from app.core.permissions import AdminDep
+from app.models.models import MediaAsset
 import uuid
 import shutil
 from sqlalchemy import select

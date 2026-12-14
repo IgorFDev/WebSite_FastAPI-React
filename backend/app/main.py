@@ -1,13 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from api.root_router import make_root_router
+from app.api.root_router import make_root_router
 from contextlib import asynccontextmanager, AbstractAsyncContextManager
 from collections.abc import AsyncIterator, Callable
-from setup import logger, setup_logging
+from app.setup import logger, setup_logging
 import os
 
-from services.admin_service import create_superadmin_if_not_exists
+from app.services.admin_service import create_superadmin_if_not_exists
 
 def make_lifespan() -> Callable[[FastAPI], AbstractAsyncContextManager[None]]:
     @asynccontextmanager

@@ -1,7 +1,7 @@
 from fastapi import APIRouter
-from db.session import SessionDep
-from schemas.standings import StandingsResponse
-from services.standings import get_standings_by_id, get_standings, get_standings_current_season
+from app.db.session import SessionDep
+from app.schemas.standings import StandingsResponse
+from app.services.standings import get_standings_by_id, get_standings, get_standings_current_season
 
 router = APIRouter(prefix="/api/v1/standings")
 

@@ -1,12 +1,12 @@
 from fastapi import APIRouter, Depends, Request, Response, HTTPException, status
-from db.session import SessionDep
+from app.db.session import SessionDep
 from sqlalchemy import select
-from models.models import News
-from services.news import get_news_by_slug
-from services.redis_service import redis_service
-from services.bot_detection import bot_detection_service
-from services.rate_limiter import rate_limiter_service
-from utils.visitor import visitor_service
+from app.models.models import News
+from app.services.news import get_news_by_slug
+from app.services.redis_service import redis_service
+from app.services.bot_detection import bot_detection_service
+from app.services.rate_limiter import rate_limiter_service
+from app.utils.visitor import visitor_service
 from fastapi.responses import JSONResponse
 
 router = APIRouter(prefix="/api/v1/news")

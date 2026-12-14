@@ -1,6 +1,6 @@
-from models.models import PlayerStatistic, Player, Season
-from schemas.player_statistic import PlayerStatisticCreate, PlayerStatisticUpdate, PlayerStatisticResponse, PlayerStatisticAdding
-from db.session import SessionDep
+from app.models.models import PlayerStatistic, Player, Season
+from app.schemas.player_statistic import PlayerStatisticCreate, PlayerStatisticUpdate, PlayerStatisticResponse, PlayerStatisticAdding
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 from sqlalchemy import select
 

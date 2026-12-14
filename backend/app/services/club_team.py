@@ -1,7 +1,7 @@
-from schemas.club_team import ClubTeamCreate, ClubTeamResponse, ClubTeamUpdate
-from models.models import ClubTeam
+from app.schemas.club_team import ClubTeamCreate, ClubTeamResponse, ClubTeamUpdate
+from app.models.models import ClubTeam
 from sqlalchemy import select
-from db.session import SessionDep
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 from slugify import slugify
 

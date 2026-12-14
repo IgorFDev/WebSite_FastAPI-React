@@ -1,7 +1,7 @@
-from schemas.categories import CategoriesCreate, CategoriesResponse, CategoriesUpdate
-from models.models import CategoriesNews
+from app.schemas.categories import CategoriesCreate, CategoriesResponse, CategoriesUpdate
+from app.models.models import CategoriesNews
 from sqlalchemy import select
-from db.session import SessionDep
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 from slugify import slugify
 from datetime import datetime, UTC

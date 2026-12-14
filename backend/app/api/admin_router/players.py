@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends
-from db.session import SessionDep
-from schemas.players import PlayerCreate, PlayerUpdate
-from services.players import create_player, delete_player, update_player
-from core.permissions import AdminDep
+from app.db.session import SessionDep
+from app.schemas.players import PlayerCreate, PlayerUpdate
+from app.services.players import create_player, delete_player, update_player
+from app.core.permissions import AdminDep
 
 
 router = APIRouter(prefix="/api/v1/players")

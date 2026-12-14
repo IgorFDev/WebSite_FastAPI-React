@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from db.session import get_db
-from models import Admin
-from schemas.admin import AdminResponse
-from core.permissions import require_role
-from models.models import AdminRole
+from app.db.session import get_db
+from app.models import Admin
+from app.schemas.admin import AdminResponse
+from app.core.permissions import require_role
+from app.models.models import AdminRole
 
 router = APIRouter(prefix="/api/v1/admins")
 

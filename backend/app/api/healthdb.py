@@ -2,7 +2,7 @@ from fastapi import APIRouter
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from db.session import SessionDep
+from app.db.session import SessionDep
 
 router = APIRouter()
 

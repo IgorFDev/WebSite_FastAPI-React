@@ -1,9 +1,9 @@
 from typing import Annotated
 from fastapi import APIRouter, Depends
-from db.session import SessionDep
-from schemas.season import SeasonCreate, SeasonResponse, SeasonUpdate
-from core.permissions import AdminDep
-from services.season import create_season, get_seasons, get_seasons_until_this_year, get_current_season, get_season, update_season, delete_season
+from app.db.session import SessionDep
+from app.schemas.season import SeasonCreate, SeasonResponse, SeasonUpdate
+from app.core.permissions import AdminDep
+from app.services.season import create_season, get_seasons, get_seasons_until_this_year, get_current_season, get_season, update_season, delete_season
 
 
 router = APIRouter(prefix="/api/v1/seasons")

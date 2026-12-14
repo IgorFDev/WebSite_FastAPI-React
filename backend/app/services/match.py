@@ -1,7 +1,7 @@
-from schemas.match import MatchCreate, MatchResponse, MatchUpdate
-from models.models import Match, ClubTeam, TournamentTeam
+from app.schemas.match import MatchCreate, MatchResponse, MatchUpdate
+from app.models.models import Match, ClubTeam, TournamentTeam
 from sqlalchemy import select
-from db.session import SessionDep
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 from slugify import slugify
 

@@ -1,7 +1,7 @@
-from schemas.players import PlayerResponse, PlayersResponse, PlayerCreate, PlayerUpdate
-from models.models import Player, MediaAsset
+from app.schemas.players import PlayerResponse, PlayersResponse, PlayerCreate, PlayerUpdate
+from app.models.models import Player, MediaAsset
 from sqlalchemy import select
-from db.session import SessionDep
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 from slugify import slugify
 from datetime import datetime

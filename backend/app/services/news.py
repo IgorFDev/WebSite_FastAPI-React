@@ -1,8 +1,8 @@
 from sqlalchemy.orm import selectinload
-from schemas.news import NewsCreate, NewsResponse, NewsUpdate, NewsSingleResponse, AddCategoriesFromNews
-from models.models import News, MediaAsset, CategoriesNews
+from app.schemas.news import NewsCreate, NewsResponse, NewsUpdate, NewsSingleResponse, AddCategoriesFromNews
+from app.models.models import News, MediaAsset, CategoriesNews
 from sqlalchemy import select
-from db.session import SessionDep
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 from slugify import slugify
 from datetime import datetime, UTC

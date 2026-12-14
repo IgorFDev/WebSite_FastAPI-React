@@ -1,7 +1,7 @@
 from fastapi import APIRouter
-from db.session import SessionDep
-from schemas.club_team import ClubTeamResponse
-from services.club_team import get_club_teams, get_club_team_by_slug
+from app.db.session import SessionDep
+from app.schemas.club_team import ClubTeamResponse
+from app.services.club_team import get_club_teams, get_club_team_by_slug
 
 router = APIRouter(prefix="/api/v1/club-team")
 

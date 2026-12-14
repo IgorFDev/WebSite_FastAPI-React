@@ -5,9 +5,9 @@ from jose import JWTError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from .config import JwtSettings
-from db.session import SessionDep, get_db
-from models import Admin
-from schemas.token import TokenData
+from app.db.session import SessionDep, get_db
+from app.models import Admin
+from app.schemas.token import TokenData
 from .security import decode_token
 
 

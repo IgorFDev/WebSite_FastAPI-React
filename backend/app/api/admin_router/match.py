@@ -1,8 +1,8 @@
 from fastapi import APIRouter
-from db.session import SessionDep
-from schemas.match import MatchCreate, MatchResponse, MatchUpdate
-from core.permissions import AdminDep
-from services.match import create_match, update_match, delete_match
+from app.db.session import SessionDep
+from app.schemas.match import MatchCreate, MatchResponse, MatchUpdate
+from app.core.permissions import AdminDep
+from app.services.match import create_match, update_match, delete_match
 
 router = APIRouter(prefix="/api/v1/match")
 

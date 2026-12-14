@@ -1,6 +1,6 @@
-from models.models import PlayerAchievements, Player
-from schemas.player_achievements import PlayerAchievementsCreate, PlayerAchievementsUpdate, PlayerAchievementsResponse
-from db.session import SessionDep
+from app.models.models import PlayerAchievements, Player
+from app.schemas.player_achievements import PlayerAchievementsCreate, PlayerAchievementsUpdate, PlayerAchievementsResponse
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 from sqlalchemy import select
 

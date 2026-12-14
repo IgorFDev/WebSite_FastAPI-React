@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends
-from db.session import SessionDep
-from schemas.club_team import ClubTeamCreate, ClubTeamUpdate
-from services.club_team import create_club_team, update_club_team, delete_club_team
-from core.permissions import AdminDep
+from app.db.session import SessionDep
+from app.schemas.club_team import ClubTeamCreate, ClubTeamUpdate
+from app.services.club_team import create_club_team, update_club_team, delete_club_team
+from app.core.permissions import AdminDep
 
 router = APIRouter(prefix="/api/v1/club-team")
 

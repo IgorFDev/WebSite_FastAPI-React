@@ -1,7 +1,7 @@
-from schemas.match_set import MatchSetCreate, MatchSetUpdate
-from models.models import Match, MatchSet
+from app.schemas.match_set import MatchSetCreate, MatchSetUpdate
+from app.models.models import Match, MatchSet
 from sqlalchemy import select
-from db.session import SessionDep
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 
 async def create_match_set(db: SessionDep, match_set: MatchSetCreate):

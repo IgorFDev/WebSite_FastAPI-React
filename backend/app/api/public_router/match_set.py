@@ -1,7 +1,7 @@
 from fastapi import APIRouter
-from db.session import SessionDep
-from schemas.match_set import MatchSetResponse
-from services.match_set import get_match_sets
+from app.db.session import SessionDep
+from app.schemas.match_set import MatchSetResponse
+from app.services.match_set import get_match_sets
 
 router = APIRouter(prefix="/api/v1/match-set")
 

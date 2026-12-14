@@ -1,7 +1,7 @@
-from schemas.standings import StandingsCreate, StandingsUpdate, StandingsResponse
-from models.models import Standings, Season, ClubTeam
+from app.schemas.standings import StandingsCreate, StandingsUpdate, StandingsResponse
+from app.models.models import Standings, Season, ClubTeam
 from sqlalchemy import select
-from db.session import SessionDep
+from app.db.session import SessionDep
 from fastapi import HTTPException, status
 
 async def create_standings(db: SessionDep, standings: StandingsCreate) -> Standings:

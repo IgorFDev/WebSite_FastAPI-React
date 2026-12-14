@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends
-from db.session import SessionDep
-from schemas.player_statistic import PlayerStatisticCreate, PlayerStatisticUpdate, PlayerStatisticAdding
-from services.player_statistic import add_player_statistic, update_player_statistic, adding_statistic_to_player, delete_statistic_from_player
-from core.permissions import AdminDep
+from app.db.session import SessionDep
+from app.schemas.player_statistic import PlayerStatisticCreate, PlayerStatisticUpdate, PlayerStatisticAdding
+from app.services.player_statistic import add_player_statistic, update_player_statistic, adding_statistic_to_player, delete_statistic_from_player
+from app.core.permissions import AdminDep
 
 router = APIRouter(prefix="/api/v1/player-statistic")
 

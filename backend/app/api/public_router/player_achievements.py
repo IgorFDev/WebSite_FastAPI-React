@@ -1,7 +1,7 @@
 from fastapi import APIRouter
-from db.session import SessionDep
-from schemas.player_achievements import PlayerAchievementsResponse 
-from services.player_achievements import get_player_achievements_by_player_id
+from app.db.session import SessionDep
+from app.schemas.player_achievements import PlayerAchievementsResponse 
+from app.services.player_achievements import get_player_achievements_by_player_id
 
 
 router = APIRouter(prefix="/api/v1/player-achievements")
