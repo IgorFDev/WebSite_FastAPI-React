@@ -52,9 +52,11 @@ def make_app() -> FastAPI:
 
     return app
 
+# Создаем app на уровне модуля для uvicorn
+app = make_app()
 
 if __name__ == "__main__":
     """See clck.ru/3RUG2j if debug in PyCharm is broken"""
     import uvicorn
 
-    uvicorn.run(app=make_app())
+    uvicorn.run(app=app)
