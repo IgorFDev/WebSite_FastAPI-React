@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 
 import { getAllNews, createNews, deleteNews, publishNews, updateNews } from "../../../api/news"
 /* import { getNewsCategories } from "../../../api/categories" */
+import { mediaUrl } from "../../../api/config"
 import UniversalModal from "../../components/UI/UniversalModal/UniversalModal"
 import UniversalForm from "../../components/Forms/UniversalForm/UniversalForm"
 import { newsFields, newsUpdateFields } from "../../components/Crud/FormField"
@@ -144,7 +145,7 @@ function NewsPage() {
                         <Link to={`${newsItem.slug}`}>
                             <div className="news-item">
                                 <h2>{newsItem.title}</h2>
-                                <img src={`http://localhost:8000${newsItem.cover.url}`} alt={newsItem.title} className="news-image"/>
+                                <img src={mediaUrl(newsItem.cover.url)} alt={newsItem.title} className="news-image"/>
                             </div>
                         </Link>
 

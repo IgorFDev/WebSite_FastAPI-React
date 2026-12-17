@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { mediaUrl } from '../api/config'
 import './MatchCard.css'
 
 interface MatchCardProps {
@@ -39,7 +40,7 @@ export default function MatchCard({ match, disabled = false }: MatchCardProps) {
                 <div className='match-teams'>
                     <div className='team-info-wrapper'>
                         <div className='team-image-wrapper'>
-                            <img src={`http://localhost:8000${match.club_team.emblem.url}`} alt={match.club_team.name} className='team-emblem'/>
+                            <img src={mediaUrl(match.club_team.emblem.url)} alt={match.club_team.name} className='team-emblem'/>
                         </div>
                         <span className='team'>{match.club_team.name}</span>
                     </div>
@@ -48,7 +49,7 @@ export default function MatchCard({ match, disabled = false }: MatchCardProps) {
                     </div>
                     <div className='team-info-wrapper'>
                         <div className='team-image-wrapper'>
-                            <img src={`http://localhost:8000${match.opponent_team.avatar.url}`} alt={match.opponent_team.name} className='team-emblem'/>
+                            <img src={mediaUrl(match.opponent_team.avatar.url)} alt={match.opponent_team.name} className='team-emblem'/>
                         </div>
                         <span className='team'>{match.opponent_team.name}</span>
                     </div>

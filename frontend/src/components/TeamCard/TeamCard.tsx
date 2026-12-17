@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { mediaUrl } from '../api/config'
 import "./TeamCard.css"
 
 function TeamCard({ team }: any) {
@@ -36,7 +37,7 @@ function TeamCard({ team }: any) {
                 
                 <div className="team-card-image">
                     <div className="team-card-image-wrapper">
-                        <img src={`http://localhost:8000${team.preview.url || '/media/news/placeholder.svg'}`}
+                        <img src={mediaUrl(team.preview?.url || '/media/news/placeholder.svg')}
                         alt={team.name}
                         className='team-image'/>
                     </div>

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { getMatchbySlug } from '../../api/matches'
 import { getMatchSets } from '../../api/matchSet'
 import { useParams } from 'react-router-dom'
+import { mediaUrl } from '../api/config'
 
 import './Match.css'
 
@@ -73,7 +74,7 @@ export default function Match() {
 
                 <div className='match-results'>
                     <div>
-                        <img src={`http://localhost:8000/media/Лого.png`} className='match-logo'/>
+                        <img src={mediaUrl("/media/Лого.png")} className='match-logo'/>
                     </div>
                     <div className='match-results-preview match-date'>
                         <div>
@@ -93,7 +94,7 @@ export default function Match() {
                         )}
                     </div>
                     <div>
-                        <img src={`http://localhost:8000/media/Лого.png`} className='match-logo'/>
+                        <img src={mediaUrl("/media/Лого.png")} className='match-logo'/>
                     </div>
                 </div>
                 {!isScheduled && (

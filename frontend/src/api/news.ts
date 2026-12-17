@@ -1,35 +1,21 @@
 import api from "./client"
 
-const API_URL = "http://localhost:8000/api/v1"
-
 export async function getNews() {
-    const response = await fetch(`${API_URL}/news`)
+    const response = await api.get('/news')
     
-    if (!response.ok) {
-        throw new Error("Ошибка загрузки новостей")
-    }
-    
-    return response.json()
+    return response.data
 }
 
 export async function getNewsBySlug(slug: string) {
-    const response = await fetch(`${API_URL}/news/${slug}`)
+    const response = await api.get(`/news/${slug}`)
     
-    if (!response.ok) {
-        throw new Error("Новость не найдена")
-    }
-    
-    return response.json()
+    return response.data
 }
 
 export async function getMostViewedNews() {
-    const response = await fetch(`${API_URL}/news/most-viewed`)
+    const response = await api.get(`/news/most-viewed`)
     
-    if (!response.ok) {
-        throw new Error("Ошибка загрузки новостей")
-    }
-    
-    return response.json()
+    return response.data
 }
 
 export async function createNews(data: any) {
@@ -58,14 +44,7 @@ export async function publishNews(id: number) {
 }
 
 export async function incrementNewsView(newsId: number) {
-    const response = await fetch(`${API_URL}/news/${newsId}/view`, {
-        method: 'POST',
-        credentials: 'include' // Важно для работы с cookies
-    })
+    const response = await api.post(`/news/${newsId}/view`)
     
-    if (!response.ok) {
-        throw new Error("Ошибка при увеличении просмотров")
-    }
-    
-    return response.json()
+    return response.data
 }

@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000"
+import { apiUrl } from "./config"
 
 export async function login(
     email: string,
@@ -10,7 +10,7 @@ export async function login(
     formData.append("password", password)
 
     const response = await fetch(
-        `${API_URL}/api/v1/admins/auth/login`, {
+        apiUrl("admins/auth/login"), {
 
         method: "POST",
 
@@ -34,7 +34,7 @@ if (!response.ok) {
 
 export async function refreshToken(refreshToken: string) {
     const response = await fetch(
-        `${API_URL}/api/v1/admins/auth/refresh`, {
+        apiUrl("admins/auth/refresh"), {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -57,7 +57,7 @@ export async function refreshToken(refreshToken: string) {
 
 export async function logout(refreshToken: string) {
     const response = await fetch(
-        `${API_URL}/api/v1/admins/auth/logout`, {
+        apiUrl("admins/auth/logout"), {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

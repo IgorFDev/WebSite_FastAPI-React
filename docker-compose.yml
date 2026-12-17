@@ -57,7 +57,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        VITE_API_URL: http://localhost:8000
+        VITE_API_URL: ""  # Пустая строка для относительных URL в продакшене
     container_name: samurais_frontend
     depends_on:
       - backend

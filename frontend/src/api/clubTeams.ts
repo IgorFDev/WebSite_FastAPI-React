@@ -1,9 +1,8 @@
 import api from "./client"
-
-const API_URL = "http://localhost:8000/api/v1/club-team/"
+import { apiUrl } from "./config"
 
 export async function getClubTeams() {
-    const response = await fetch(API_URL)
+    const response = await fetch(apiUrl("club-team"))
 
     if (!response.ok) {
         throw new Error("Ошибка загрузки команд клуба")
@@ -13,7 +12,7 @@ export async function getClubTeams() {
 }
 
 export async function getPlayersByClubTeam(slug: string) {
-    const response = await fetch(`${API_URL}${slug}`)
+    const response = await fetch(apiUrl(`club-team/${slug}`))
 
     if (!response.ok) {
         throw new Error("Ошибка загрузки команды клуба")

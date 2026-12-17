@@ -1,3 +1,4 @@
+import { mediaUrl } from '../api/config'
 import "./PlayerPage.css"
 
 export const PLAYER_POSITIONS: Record<string, string> = {
@@ -34,7 +35,7 @@ function PlayerPage({ player }: any) {
         <div className="player-page">
             <div className="player-page__content">
                 <div className="content">
-                    <section className="player-info__background" style={{ backgroundImage: `url(http://localhost:8000${backgroundUrl})` }}>
+                    <section className="player-info__background" style={{ backgroundImage: `url(${mediaUrl(backgroundUrl)})` }}>
                         <div className="player-info__header">
                             <div className="player-info__role">{PLAYER_POSITIONS[player.position] || position}</div>
                             <div className="player-info__name">{fullName}</div>
@@ -44,7 +45,7 @@ function PlayerPage({ player }: any) {
                         </div>
                         <div className="player-info__card">
                             <div className="player-info__avatar">
-                                <img src={`http://localhost:8000${avatarUrl}`} alt={fullName} className='playerpage-image'/>
+                                <img src={mediaUrl(avatarUrl)} alt={fullName} className='playerpage-image'/>
                             </div>
                             <div className="player-info__info">
                                 <div className="player-info__block-age">

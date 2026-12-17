@@ -1,6 +1,7 @@
 // Calendar.tsx
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { mediaUrl } from '../api/config';
 import './Calendar.css';
 import { getPlayersByClubTeam } from '../../api/clubTeams';
 import { getMatchesByTeam } from '../../api/matches';
@@ -148,9 +149,9 @@ export default function Calendar() {
       title: `${match.club_team.name} - ${match.opponent_team.name}`,
       time,
       clubTeam: match.club_team.name,
-      emblemClubTeamURL: match.club_team.emblem.url,
+      emblemClubTeamURL: match.club_team.emblem?.url,
       opponentTeam: match.opponent_team.name,
-      emblemOpponentTeamURL: match.opponent_team.avatar.url,
+      emblemOpponentTeamURL: match.opponent_team.avatar?.url,
       ourScore: match.our_score,
       opponentScore: match.opponent_score,
       isHome: match.is_home,
@@ -360,7 +361,7 @@ export default function Calendar() {
                       
                       <div className="team-info">
                         <div className="club-team-emblem">  
-                          <img src={`http://localhost:8000${event.emblemClubTeamURL}`} alt={event.emblemClubTeamURL} className='calendar-team-emblem team-emblem'/>
+                          <img src={mediaUrl(event.emblemClubTeamURL)} alt={event.emblemClubTeamURL} className='calendar-team-emblem team-emblem'/>
                         </div>
                         <span className={`event-club-team event-teams-${event.status?.toLowerCase()}`}>{event.clubTeam}</span>
                         <div className={`club-team-score team-score-${event.status?.toLowerCase()}`}>{event.ourScore}</div>
@@ -368,7 +369,7 @@ export default function Calendar() {
                       
                       <div className="team-info">
                         <div className="opponent-team-emblem">  
-                          <img src={`http://localhost:8000${event.emblemOpponentTeamURL}`} alt={event.emblemOpponentTeamURL} className='calendar-team-emblem team-emblem'/>
+                          <img src={mediaUrl(event.emblemOpponentTeamURL)} alt={event.emblemOpponentTeamURL} className='calendar-team-emblem team-emblem'/>
                         </div>
                         <span className={`event-opponent-team event-teams-${event.status?.toLowerCase()}`}>{event.opponentTeam}</span>
                         <div className={`opponent-team-score team-score-${event.status?.toLowerCase()}`}>{event.opponentScore}</div>

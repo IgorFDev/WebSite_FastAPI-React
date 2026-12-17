@@ -1,19 +1,18 @@
 import api from "./client"
-
-const API_URL = "http://localhost:8000/api/v1/seasons/"
+import { apiUrl } from "./config"
 
 export async function getSeasons() {
-    const response = await fetch(API_URL)
+    const response = await fetch(apiUrl("seasons"))
     return response.json()
 }
 
 export async function getSeasonsUntilThisYear() {
-    const response = await fetch(`${API_URL}seasons-until-year/`)
+    const response = await fetch(apiUrl("seasons/seasons-until-year/"))
     return response.json()
 } 
 
 export async function getCurrentSeason() {
-    const response = await fetch(`${API_URL}current-season`)
+    const response = await fetch(apiUrl("seasons/current-season"))
     return response.json()
 }
 

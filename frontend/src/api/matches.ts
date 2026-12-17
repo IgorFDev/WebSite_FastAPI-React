@@ -1,9 +1,8 @@
 import api from "./client"
-
-const API_URL = "http://localhost:8000/api/v1"
+import { apiUrl } from "./config"
 
 export async function getMatches() {
-    const response = await fetch(`${API_URL}/match/`)
+    const response = await fetch(apiUrl("match"))
 
     if (!response.ok) {
         throw new Error("Ошибка загрузки матчей")
@@ -14,7 +13,7 @@ export async function getMatches() {
 
 
 export async function getMatchesByTeam(teamSlug: string) {
-    const response = await fetch(`${API_URL}/match/team/${teamSlug}`)
+    const response = await fetch(apiUrl(`match/team/${teamSlug}`))
 
     if (!response.ok) {
         throw new Error("Ошибка загрузки матчей")
@@ -24,7 +23,7 @@ export async function getMatchesByTeam(teamSlug: string) {
 }
 
 export async function getMatchbySlug(slug: string) {
-    const response = await fetch(`${API_URL}/match/${slug}`)
+    const response = await fetch(apiUrl(`match/${slug}`))
 
     if (!response.ok) {
         throw new Error("Матч не найден")
