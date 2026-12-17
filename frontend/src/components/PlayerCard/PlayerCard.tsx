@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { mediaUrl } from '../api/config'
 import "./PlayerCard.css"
 
 function PlayerCard({ player }: any) {
@@ -8,7 +9,7 @@ function PlayerCard({ player }: any) {
 
             <div className="player-card">
                 
-                <img src={`http://localhost:8000${player.avatar.url}`}
+                <img src={mediaUrl(player.avatar.url)}
                 alt={player.first_name}
                 className='player-image'/>
                 

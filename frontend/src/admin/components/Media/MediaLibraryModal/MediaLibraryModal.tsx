@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { getMedia, createMedia, deleteMedia } from "../../../../api/media";
 import type { MediaAsset } from "../../../../api/media";
+import { mediaUrl } from "../../../../api/config";
 import { useBodyScrollLock } from "../../../../hooks/useBodyScrollLock";
 import "./MediaLibraryModal.css";
 
@@ -194,7 +195,7 @@ export function MediaLibraryModal({ isOpen, onClose, onSelect, title = "Выбе
               <div className="media-grid">
                 {filteredMedia.map((media) => (
                   <div key={media.id} className={`media-card ${selectedMediaId === media.id ? "selected" : ""}`} onClick={() => setSelectedMediaId(media.id)}>
-                    <img src={`http://localhost:8000${media.url}`} alt="" className="media-image" />
+                    <img src={mediaUrl(media.url)} alt="" className="media-image" />
                     <div className="media-info">
                       <div className="media-name">
                         {getDisplayName(media.storage_key)}

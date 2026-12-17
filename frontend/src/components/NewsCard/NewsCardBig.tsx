@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { mediaUrl } from "../api/config";
 
 
 interface NewsCardBigProps {
@@ -28,7 +29,7 @@ export default function NewsCard({ news }: NewsCardBigProps) {
                 <div className='news-post-background'>
                     <div className='news-post-img'>
                         <img
-                            src={`http://localhost:8000${news.cover.url}`}
+                            src={mediaUrl(news.cover.url)}
                             alt={news.title}
                             className='news-post-img-big'
                         />

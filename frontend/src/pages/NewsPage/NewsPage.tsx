@@ -3,6 +3,7 @@ import NewsCard from '../../components/NewsCard/NewsCardBig';
 import { getNews, getMostViewedNews } from '../../api/news';
 import { getNewsCategories } from '../../api/categories';
 import { getMatches } from '../../api/matches';
+import { mediaUrl } from '../api/config';
 import './NewsPage.css';
 import { Link } from 'react-router-dom';
 
@@ -132,7 +133,7 @@ function ClientNewsPage() {
                                 <div key={item.id} className='news-post small'>
                                     <div className='news-post-img'>
                                         <img
-                                            src={`http://localhost:8000${item.cover.url}`}
+                                            src={mediaUrl(item.cover?.url)}
                                             alt={item.title}
                                             className='news-img'
                                         />
@@ -166,7 +167,7 @@ function ClientNewsPage() {
                                     >
                                         <div className='popular-item-wrapper'>    
                                             <div className='img-wrapper'>    
-                                                <img src={`http://localhost:8000${item.cover.url}`} alt={item.title} className='popular-img'/>
+                                                <img src={mediaUrl(item.cover?.url)} alt={item.title} className='popular-img'/>
                                             </div>
                                             <div className='content-wrapper'>
                                                 <span className='popular-date'>{formatDate(item.published_at)}</span>
@@ -205,7 +206,7 @@ function ClientNewsPage() {
                                                 <div className='match-teams'>
                                                     <div className='team-info-wrapper'>
                                                         <div className='team-image-wrapper'>
-                                                            <img src={`http://localhost:8000${match.club_team.emblem.url}`} alt={match.club_team.name} className='team-emblem'/>
+                                                            <img src={mediaUrl(match.club_team.emblem?.url)} alt={match.club_team.name} className='team-emblem'/>
                                                         </div>
                                                         <span className='team'>{match.club_team.name}</span>
                                                     </div>
@@ -214,7 +215,7 @@ function ClientNewsPage() {
                                                     </div>
                                                     <div className='team-info-wrapper'>
                                                         <div className='team-image-wrapper'>
-                                                            <img src={`http://localhost:8000${match.opponent_team.avatar.url}`} alt={match.opponent_team.name} className='team-emblem'/>
+                                                            <img src={mediaUrl(match.opponent_team.avatar?.url)} alt={match.opponent_team.name} className='team-emblem'/>
                                                         </div>
                                                         <span className='team'>{match.opponent_team.name}</span>
                                                     </div>

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { getNewsBySlug, incrementNewsView } from '../../api/news';
 /* import { getNewsCategories } from '../../api/categories'; */
 import { useParams } from 'react-router-dom';
+import { mediaUrl } from '../api/config';
 import './NewsItemPage.css';
 
 function NewsItemPage() {
@@ -69,7 +70,7 @@ function NewsItemPage() {
                     <span className='news-views-count'>👁 {news.views_count} просмотров</span>
                 </div>
                 <div className='news-item-image-wrapper'>
-                    <img src={`http://localhost:8000${news.cover.url}`} alt={news.title} className='news-item-image'/>
+                    <img src={mediaUrl(news.cover?.url)} alt={news.title} className='news-item-image'/>
                 </div>
                 <div className='news-item-content-wrapper'>
                     <div className='news-item-content'>

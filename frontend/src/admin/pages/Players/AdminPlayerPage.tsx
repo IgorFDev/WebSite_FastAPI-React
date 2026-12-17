@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { getPlayer, updatePlayer } from "../../../api/players";
 import { getMedia, createMedia } from "../../../api/media";
 import type { MediaAsset } from "../../../api/media";
+import { mediaUrl } from "../../../api/config";
 import { MediaLibraryModal } from "../../components/Media/MediaLibraryModal/MediaLibraryModal";
 import { getPlayerGallery, addGalleryItem, deleteGalleryItem } from "../../../api/playerGallery";
 import type {PlayerGalleryItem} from "../../../api/playerGallery";
@@ -272,7 +273,7 @@ function AdminPlayerPage() {
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           {player.gallery_items.map((item) => (
             <div key={item.id} style={{ position: "relative", border: "1px solid gray", padding: 5 }}>
-              <img src={`http://localhost:8000${item.media_asset.url}`} alt="gallery" width={100} height={100} style={{ objectFit: "cover" }} />
+              <img src={mediaUrl(item.media_asset.url)} alt="gallery" width={100} height={100} style={{ objectFit: "cover" }} />
               <button onClick={() => handleRemoveFromGallery(item.id)} style={{ marginTop: 5, background: "red", color: "white" }}>Удалить</button>
             </div>
           ))}

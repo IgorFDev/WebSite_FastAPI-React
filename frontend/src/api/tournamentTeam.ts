@@ -1,9 +1,8 @@
 /* import api from "./client" */
-
-const API_URL = "http://localhost:8000/api/v1"
+import { apiUrl } from "./config"
 
 export async function getTournamentTeams() {
-    const response = await fetch(`${API_URL}/tournament-team/`)
+    const response = await fetch(apiUrl("tournament-team"))
 
     if (!response.ok) {
         throw new Error("Ошибка загрузки турнирных команд")

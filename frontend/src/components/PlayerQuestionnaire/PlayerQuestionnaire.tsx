@@ -1,3 +1,4 @@
+import { mediaUrl } from '../api/config'
 import "./PlayerQuestionnaire.css"
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000"
@@ -38,7 +39,7 @@ export default function PlayerQuestionnaire({player}: any) {
                 <div className="player-questionnaire-profile-wrapper">
                     <div className="player-questionnaire-number">{shirtNumber}</div>
                     <div className="player-questionnaire-image-wrapper">
-                        <img src={`http://localhost:8000${avatarUrl}`} alt={`${lastName} ${firstName}`} className='player-questionnaire-image'/>
+                        <img src={mediaUrl(avatarUrl)} alt={`${lastName} ${firstName}`} className='player-questionnaire-image'/>
                     </div>
                 </div>
                 <div className="player-questionnaire-info-wrapper">

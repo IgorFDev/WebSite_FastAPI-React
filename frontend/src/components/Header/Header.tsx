@@ -1,6 +1,7 @@
 import DropDownMenu from '../DropDown/DropDown'
 import { getClubTeams } from "../../api/clubTeams";
 import { PhoneInput } from '../../utils/number_form';
+import { mediaUrl } from '../api/config';
 
 import { Link } from 'react-router-dom'
 import { useEffect, useState, useRef } from 'react'
@@ -73,7 +74,7 @@ function Header() {
     /* console.log('applicationData:', applicationData) // ← вот это  */
 
     try {
-      const response = await fetch('http://localhost:8000/api/v1/application/submit', {
+      const response = await fetch('/api/v1/application/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -104,7 +105,7 @@ function Header() {
       <div className="header__container">
         <div className="header__logo">
           <Link to={`/`}>
-            <img src={`http://localhost:8000/media/Лого.png`}/>
+            <img src={mediaUrl("/media/Лого.png")}/>
           </Link>
         </div>
 

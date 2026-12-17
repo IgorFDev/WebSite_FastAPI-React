@@ -1,10 +1,9 @@
 import api from "./client"
-
-const API_URL = "http://localhost:8000/api/v1/"
+import { apiUrl } from "./config"
 
 export async function getNewsCategories() {
-    
-    const response = await fetch(`${API_URL}categories`)
+
+    const response = await fetch(apiUrl("categories"))
 
     if (!response.ok) {
         throw new Error("Ошибка загрузки категорий новостей")

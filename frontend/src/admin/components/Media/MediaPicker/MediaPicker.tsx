@@ -1,4 +1,5 @@
 import type { MediaAsset } from "../../../../api/media";
+import { mediaUrl } from "../../../../api/config";
 
 interface MediaPickerProps {
   mediaList: MediaAsset[];
@@ -14,7 +15,7 @@ export function MediaPicker({ mediaList, selectedId, onSelect, label, currentPre
       <strong>{label}</strong>
       {currentPreviewUrl && (
         <div style={{ margin: "10px 0" }}>
-          <img src={`http://localhost:8000${currentPreviewUrl}`} alt="Текущий" style={{ width: 80, height: 80, objectFit: "cover", borderRadius: 8 }} />
+          <img src={mediaUrl(currentPreviewUrl)} alt="Текущий" style={{ width: 80, height: 80, objectFit: "cover", borderRadius: 8 }} />
           <div style={{ fontSize: 12 }}>Текущее изображение</div>
         </div>
       )}
@@ -48,7 +49,7 @@ export function MediaPicker({ mediaList, selectedId, onSelect, label, currentPre
               overflow: "hidden",
             }}
           >
-            <img src={`http://localhost:8000${media.url}`} alt={media.storage_key} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <img src={mediaUrl(media.url)} alt={media.storage_key} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           </div>
         ))}
       </div>

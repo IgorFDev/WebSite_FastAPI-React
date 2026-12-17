@@ -1,11 +1,9 @@
 import axios from "axios"
 import api from "./client"
-
-
-const API_URL = "http://localhost:8000/api/v1"
+import { apiUrl } from "./config"
 
 export async function getPlayers() {
-    const response = await fetch(`${API_URL}/players`)
+    const response = await fetch(apiUrl("players"))
 
     if (!response.ok) {
         throw new Error("Ошибка загрузки игроков")
@@ -17,7 +15,7 @@ export async function getPlayers() {
 export async function getPlayer(slug: string) {
 
     const response = await fetch(
-        `${API_URL}/players/${slug}`
+        apiUrl(`players/${slug}`)
     )
 
     if (!response.ok) {
@@ -43,8 +41,8 @@ export async function updatePlayer(
     const token = localStorage.getItem("token")
 
     const response = await axios.patch(
-        
-        `${API_URL}/players/${id}`,
+
+        apiUrl(`players/${id}`),
 
         playerData,
 
@@ -70,7 +68,7 @@ export async function updatePlayerStatistic(statisticId: number, data: {
 }) {
   const token = localStorage.getItem("token");
   const response = await axios.patch(
-    `${API_URL}/player-statistic/${statisticId}`,
+    apiUrl(`player-statistic/${statisticId}`),
     data,
     { headers: { Authorization: `Bearer ${token}` } }
   );
@@ -88,7 +86,7 @@ export async function addToPlayerStatistic(statisticId: number, delta: {
 }) {
   const token = localStorage.getItem("token");
   const response = await axios.post(
-    `${API_URL}/player-statistic/add/${statisticId}`,
+    apiUrl(`player-statistic/add/${statisticId}`),
     delta,
     { headers: { Authorization: `Bearer ${token}` } }
   );

@@ -2,6 +2,7 @@ import { useState } from "react"
 
 import { deleteMedia } from "../../../../api/media"
 import type { MediaAsset } from "../../../../api/media"
+import { mediaUrl } from "../../../../api/config"
 import './MediaCard.css'
 
 interface MediaCardProps {
@@ -29,7 +30,7 @@ function MediaCard({ media, currentSelectedId = null }: MediaCardProps) {
         <div className="media-card">
             <img
                 className="imgCard"
-                src={`http://localhost:8000${media.url}`}
+                src={mediaUrl(media.url)}
                 alt=""
             />
 

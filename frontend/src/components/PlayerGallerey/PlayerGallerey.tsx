@@ -1,3 +1,4 @@
+import { mediaUrl } from '../api/config'
 import './PlayerGallerey.css'
 
 interface GalleryItem {
@@ -31,7 +32,7 @@ function PlayerGallerey({ galleryItems }: GalleryProps) {
                 {galleryItems.map((item) => (
                     
                     <div key={item.id} className="player-galery__item">
-                        <img src={`http://127.0.0.1:8000${item.media_asset.url}`} alt={item.media_asset.mime_type} />
+                        <img src={mediaUrl(item.media_asset.url)} alt={item.media_asset.mime_type} />
                     </div>
                 ))}
             </div>
